@@ -327,7 +327,7 @@ body.pres .ctrl,body.pres .ev-note,body.pres .blk.com,body.pres .ag-foot input{d
 <header class="hero">
  <span class="eyebrow">Reunión con VisaHub · 16-dic-2026</span>
  <h1>Expediente EB-1A: qué presentamos, con qué evidencia y qué ya subimos</h1>
- <p>Cuatro pestañas: Agenda y decisiones para la reunión, Kit con el método de carga y los prompts, Criterios con sus entregas y archivos, y Pendientes con las tareas y lo que falta conseguir. Marca cada evidencia cuando la subas a VisaHub: el avance se guarda en este navegador. Generado el 21-12-2026 07:00.</p>
+ <p>Cuatro pestañas: Agenda y decisiones para la reunión, Kit con el método de carga y los prompts, Criterios con sus entregas y archivos, y Pendientes con las tareas y lo que falta conseguir. Marca cada evidencia cuando la subas a VisaHub: el avance se guarda en este navegador. Generado el 21-12-2026 07:12.</p>
  <div class="kpis">
   <div class="kpi main"><span>Subidas a VisaHub</span><div class="row"><b><span id="k-up">0</span> / <span id="k-tot">0</span></b><span id="k-pct">0 %</span></div><span class="bar"><i class="k-up-bar"></i></span></div>
   <div class="kpi"><b>47</b><span>entregas previstas</span></div>
@@ -30274,12 +30274,11 @@ $$('.ed').forEach(el=>{const id=el.dataset.id,k=el.dataset.k,v=getEd(id,k);if(v!
 $$('.lnk.undo').forEach(b=>b.addEventListener('click',()=>{const el=b.closest('.pd-narr').querySelector('.ed');el.innerText=el.dataset.orig;el.dispatchEvent(new Event('input'))}));
 $$('.ops').forEach(g=>{const id=g.dataset.id,i=g.dataset.i,set=()=>{const v=(S.op[id]||{})[i];$$('.op',g).forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===v?'true':'false'))};set();
  $$('.op',g).forEach(b=>b.addEventListener('click',()=>{S.op[id]=S.op[id]||{};S.op[id][i]=S.op[id][i]===b.dataset.o?undefined:b.dataset.o;save();set()}))});
-Object.entries(FL0).forEach(([k,v])=>{const o=['Borrador','Revisado por David','Llenado en el portal','Guardado','Aprobado por Maira'];if(o.indexOf(v)>o.indexOf(S.fl[k]||'Borrador'))S.fl[k]=v});
+Object.entries({"L01": "Guardado", "L02": "Guardado", "L03": "Guardado", "L04": "Guardado", "L05": "Guardado", "L06": "Guardado", "L07": "Guardado", "L08": "Guardado", "L09": "Guardado", "L26": "Llenado en el portal", "L40": "Guardado"}).forEach(([k,v])=>{const o=['Borrador','Revisado por David','Llenado en el portal','Guardado','Aprobado por Maira'];if(o.indexOf(v)>o.indexOf(S.fl[k]||'Borrador'))S.fl[k]=v});
 $$('.seg.flujo').forEach(g=>{const id=g.dataset.id,set=v=>{$$('button',g).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));$$('.flujo-tag').filter(t=>t.dataset.for===id).forEach(t=>{t.textContent=v||'';t.hidden=!v})};set(S.fl[id]||'');
  $$('button',g).forEach(b=>b.addEventListener('click',()=>{const v=S.fl[id]===b.dataset.v?'':b.dataset.v;S.fl[id]=v;save();set(v)}))});
 $$('.cm').forEach(t=>{const id=t.dataset.id;t.value=S.cm[id]||'';t.addEventListener('input',()=>{S.cm[id]=t.value;save()})});
 const PACT={"revisar": "Revisa y mejora esta entrega antes de cargarla: verifica cada dato contra la evidencia de la carpeta, el USCIS Policy Manual (cita volumen, parte y capítulo), la guía de VisaHub del criterio y las reglas de Maira. Propón los cambios y espera mi aprobación antes de escribir en el JSON.", "llenar": "Llena esta entrega en el portal de VisaHub (app.visahub.io/portal, Fase 3) con la versión aprobada de abajo. Abre el criterio, «Sus entradas» → «Agregar …», completa todas las pestañas y DÉJALO SIN GUARDAR: el botón «Guardar» lo pulso yo. Cuando lo guarde, sube los archivos y me avisas qué quedó.", "corregir": "Maira dejó comentarios o tareas sobre esta entrega en el portal. Léelos, propón los cambios, actualiza el JSON cuando los apruebe y corrige el formulario en el portal sin guardar."};
-const FL0={"L01": "Guardado", "L02": "Guardado", "L03": "Guardado", "L04": "Guardado", "L05": "Guardado", "L06": "Guardado", "L07": "Guardado", "L08": "Guardado", "L09": "Guardado", "L26": "Llenado en el portal", "L40": "Guardado"};
 function buildPrompt(id,act){const pd=document.querySelector('#ent-'+id+' .pd');if(!pd)return'';const a=PACT[act];
  const narr=pd.querySelector('.ed.narr');const lines=['Usa la skill visahub-carga-entregas.','','Tarea: '+a,'',
   'Entrega: '+id+' — '+(pd.dataset.title||'')+' · criterio '+pd.dataset.crit,
